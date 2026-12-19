@@ -1,0 +1,167 @@
+#include "options.hpp"
+#include "protocol.hpp"
+#include "udp.hpp"
+#include <chrono>
+#include <iomanip>
+#include <iostream>
+#include <sstream>
+#include <thread>
+#include <utility>
+
+using Clock = std::chrono::steady_clock;
+using namespace std::chrono_literals;
+using wire::PacketType;
+
+struct Options {
+    std::string host = "127.0.0.1";
+    uint16_t port = 40000;
+    wire::Credentials user{"pilot1", "pulse1"};
+    int intervalMs = 1000;
+    bool manual = false;
+};
+
+const char* errorMessage(uint8_t code) {
+    switch (static_cast<wire::Error>(code)) {
+        case wire::Error::BadCredentials: return "неверный логин или пароль";
+        case wire::Error::NoSession:      return "нет сессии, войдите заново";
+        case wire::Error::InvalidData:    return "недопустимые параметры команды";
+        case wire::Error::OldSequence:    return "повторный или устаревший номер";
+        case wire::Error::AccountBusy:    return "логин занят, выберите другого пилота или подождите 30 с";
+    }
+    return "неизвестная ошибка";
+}
+
+class GameClient {
+    udp::Socket socket;
+    sockaddr_in server;
+    uint16_t sequence = 0;
+    std::optional<wire::State> last;
+
+    std::optional<wire::Packet> receiveReply() {
+        const auto deadline = Clock::now() + 500ms;
+        while (Clock::now() < deadline) {
+            const auto left = std::chrono::ceil<std::chrono::milliseconds>(deadline - Clock::now());
+            if (left.count() <= 0) break;
+            auto datagram = socket.receive(static_cast<int>(left.count()));
+            if (!datagram) break;
+            if (datagram->peer.sin_port != server.sin_port ||
+                datagram->peer.sin_addr.s_addr != server.sin_addr.s_addr) continue;
+            std::string reason;
+            auto reply = wire::decode(datagram->bytes, reason);
+            if (reply && reply->sequence == sequence) return reply;
+        }
+        return std::nullopt;
+    }
+
+public:
+    explicit GameClient(const Options& cfg) : server(udp::endpoint(cfg.host, cfg.port)) {}
+
+    bool sendCommand(PacketType type, const wire::Bytes& data) {
+        socket.send(server, wire::encode({type, ++sequence, data}));
+        std::cout << '#' << sequence << "  " << std::left << std::setw(9) << wire::name(type);
+        if (type == PacketType::SHOOT) std::cout << " " << int(data[0]);
+        else std::cout << "  ";
+        std::cout << " -> " << std::flush;
+        const auto reply = receiveReply();
+        if (!reply) {
+            std::cout << "Нет ответа от сервера. Проверьте адрес и порт.\n";
+            last.reset();
+            return false;
+        }
+        if (reply->type == PacketType::ERROR_REPLY && reply->payload.size() == 1) {
+            std::cout << "ERROR " << int(reply->payload[0]) << "  "
+                      << errorMessage(reply->payload[0]) << '\n';
+            return false;
+        }
+        const auto state = wire::readState(reply->payload);
+        if (reply->type != PacketType::STATE || !state) {
+            std::cout << "Неверный формат ответа\n";
+            return false;
+        }
+        const auto& p = state->position;
+        std::cout << "STATE  (" << p.x << ", " << p.y << ", " << p.z << ")"
+                  << "  Выстрелы " << state->shots << "  Очки " << state->personalScore
+                  << "  Команда " << state->teamScore;
+        if (last && type == PacketType::SHOOT) {
+            const auto points = state->personalScore - last->personalScore;
+            if (points) std::cout << "  Попадание +" << points;
+            else std::cout << "  Промах";
+        }
+        std::cout << std::endl;
+        last = state;
+        return true;
+    }
+
+    bool demo(int intervalMs) {
+        // На втором рубеже узкий луч промахивается. На третьем помогает широкий.
+        const std::vector<std::pair<PacketType, wire::Bytes>> steps{
+            {PacketType::MOVEMENT, wire::movement({2, 1, 0})},
+            {PacketType::SHOOT, {1}},
+            {PacketType::MOVEMENT, wire::movement({3, 1, 1})},
+            {PacketType::SHOOT, {1}},
+            {PacketType::MOVEMENT, wire::movement({2.75f, 1, 4})},
+            {PacketType::SHOOT, {2}}
+        };
+        bool ok = true;
+        auto next = Clock::now();
+        for (const auto& step : steps) {
+            next += std::chrono::milliseconds(intervalMs);
+            std::this_thread::sleep_until(next);
+            if (!sendCommand(step.first, step.second)) ok = false;
+        }
+        return ok;
+    }
+
+    void manual(const wire::Credentials& user) {
+        std::cout << "Команды: move X Y Z, shoot 1, shoot 2, login, exit\n"
+                  << "Координаты от -20 до 20. После 30 с бездействия введите login.\n";
+        std::string line, verb, extra;
+        while (std::cout << "> " && std::getline(std::cin, line)) {
+            std::istringstream input(line);
+            if (!(input >> verb)) continue;
+            wire::Position pos;
+            int weapon;
+            if (verb == "exit") break;
+            if (verb == "login" && !(input >> extra))
+                sendCommand(PacketType::AUTH, wire::auth(user));
+            else if (verb == "move" && input >> pos.x >> pos.y >> pos.z && !(input >> extra))
+                sendCommand(PacketType::MOVEMENT, wire::movement(pos));
+            else if (verb == "shoot" && input >> weapon && !(input >> extra) &&
+                     (weapon == 1 || weapon == 2))
+                sendCommand(PacketType::SHOOT, {static_cast<uint8_t>(weapon)});
+            else
+                std::cout << "Пример: move 2 1 0  или  shoot 1\n";
+        }
+    }
+};
+
+int main(int argc, char** argv) try {
+    [[maybe_unused]] udp::Runtime runtime;
+    Options cfg;
+    for (int i = 1; i < argc; ++i) {
+        const std::string key = argv[i];
+        if (key == "--host") cfg.host = argument(i, argc, argv);
+        else if (key == "--port") cfg.port = static_cast<uint16_t>(number(argument(i, argc, argv), 1, 65535));
+        else if (key == "--login") cfg.user.login = argument(i, argc, argv);
+        else if (key == "--password") cfg.user.password = argument(i, argc, argv);
+        else if (key == "--interval") cfg.intervalMs = number(argument(i, argc, argv), 20, 20000);
+        else if (key == "--manual") cfg.manual = true;
+        else if (key == "--help") {
+            std::cout << "client [--host IPv4] [--port N] [--login NAME] [--password PASS]\n"
+                      << "       [--interval 20..20000] [--manual]\n";
+            return 0;
+        } else throw std::invalid_argument("Unknown option: " + key);
+    }
+    std::cout << "\nОРБИТАЛЬНЫЙ ТИР  |  " << cfg.user.login << "  |  UDP "
+              << cfg.host << ':' << cfg.port << "\n"
+              << "Мишень (2, 1, 10). Узкий луч даёт 2 очка, широкий — 1.\n\n";
+    GameClient client(cfg);
+    if (!client.sendCommand(PacketType::AUTH, wire::auth(cfg.user))) return 1;
+    if (cfg.manual) client.manual(cfg.user);
+    else if (!client.demo(cfg.intervalMs)) return 1;
+    std::cout << "\nСеанс завершён.\n";
+    return 0;
+} catch (const std::exception& e) {
+    std::cerr << "Client: " << e.what() << '\n';
+    return 1;
+}
