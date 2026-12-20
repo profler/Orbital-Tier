@@ -1,5 +1,5 @@
 #include "../transport/options.hpp"
-#include "../src/protocol.hpp"
+#include "measurement.hpp"
 #include "../transport/udp.hpp"
 #include <chrono>
 #include <iomanip>
@@ -48,7 +48,8 @@ class GameClient {
                 datagram->peer.sin_addr.s_addr != server.sin_addr.s_addr) continue;
             std::string reason;
             auto reply = wire::decode(datagram->bytes, reason);
-            if (reply && reply->sequence == sequence) return reply;
+            if (!reply) { std::cerr << "DROP " << reason << '\n'; continue; }
+            if (reply->sequence == sequence) return reply;
         }
         return std::nullopt;
     }
@@ -138,19 +139,34 @@ public:
 int main(int argc, char** argv) try {
     [[maybe_unused]] udp::Runtime runtime;
     Options cfg;
+    measurement::Config measure;
+    bool latency = false, explicitInterval = false;
     for (int i = 1; i < argc; ++i) {
         const std::string key = argv[i];
         if (key == "--host") cfg.host = argument(i, argc, argv);
         else if (key == "--port") cfg.port = static_cast<uint16_t>(number(argument(i, argc, argv), 1, 65535));
         else if (key == "--login") cfg.user.login = argument(i, argc, argv);
         else if (key == "--password") cfg.user.password = argument(i, argc, argv);
-        else if (key == "--interval") cfg.intervalMs = number(argument(i, argc, argv), 20, 20000);
+        else if (key == "--measure") { latency = true; measure.id = argument(i, argc, argv); }
+        else if (key == "--csv") measure.csvPath = argument(i, argc, argv);
+        else if (key == "--count") measure.count = number(argument(i, argc, argv), 1, 100000);
+        else if (key == "--interval") {
+            explicitInterval = true;
+            cfg.intervalMs = number(argument(i, argc, argv), 20, 20000);
+        }
         else if (key == "--manual") cfg.manual = true;
         else if (key == "--help") {
             std::cout << "client [--host IPv4] [--port N] [--login NAME] [--password PASS]\n"
-                      << "       [--interval 20..20000] [--manual]\n";
+                      << "       [--interval 20..20000] [--manual]\n"
+                      << "client --measure ID [--host IPv4] [--port N] [--csv samples.csv]\n"
+                      << "       [--count 100] [--interval 200..1000]\n";
             return 0;
         } else throw std::invalid_argument("Unknown option: " + key);
+    }
+    if (latency) {
+        if (cfg.manual) throw std::invalid_argument("--manual conflicts with --measure");
+        if (explicitInterval) measure.intervalMs = cfg.intervalMs;
+        return measurement::run(measure, udp::endpoint(cfg.host, cfg.port));
     }
     std::cout << "\nОРБИТАЛЬНЫЙ ТИР  |  " << cfg.user.login << "  |  UDP "
               << cfg.host << ':' << cfg.port << "\n"

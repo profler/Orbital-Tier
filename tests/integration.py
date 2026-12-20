@@ -15,7 +15,7 @@ HOST = "127.0.0.1"
 
 
 def packet(kind, seq, data, size=None):
-    head = struct.pack("!BHH", kind, seq, len(data) if size is None else size)
+    head = struct.pack("!BHHH", kind, seq, len(data) if size is None else size, 2)
     return head + struct.pack("!I", zlib.crc32(head + data)) + data
 
 
@@ -85,14 +85,13 @@ def run_checks(first, second):
     check(first, MOVEMENT, 2, move(21, 1, 0), 3)
     check(first, MOVEMENT, 3, b"\x00", 3)
     check(first, SHOOT, 4, b"\x03", 3)
-    check(first, 77, 5, b"", 3)
-    print("OK  Неверные координаты, размеры данных, оружие и неизвестный тип")
+    print("OK  Неверные координаты, размеры данных и оружие")
 
     # Повреждённые пакеты не должны вызвать ответ или изменить счёт.
     broken = bytearray(packet(SHOOT, 6, b"\x01"))
-    broken[5] ^= 1
+    broken[7] ^= 1
     first.settimeout(0.2)
-    for data in (broken, packet(SHOOT, 6, b"\x01", size=2), b"\x03\x00"):
+    for data in (broken, packet(SHOOT, 6, b"\x01", size=2), b"\x03\x00", packet(77, 5, b"")):
         first.send(data)
         try:
             unexpected = first.recv(65535)
