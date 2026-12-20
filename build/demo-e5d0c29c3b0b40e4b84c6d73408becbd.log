@@ -1,8 +1,0 @@
-LISTEN 127.0.0.1:64021
-127.0.0.1:64297 #1 AUTH -> STATE id=1 pos=(0,0,0) shots=0 score=0 team=0
-127.0.0.1:64297 #2 MOVEMENT -> STATE id=1 pos=(2,1,0) shots=0 score=0 team=0
-127.0.0.1:64297 #3 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=1 score=2 team=2
-127.0.0.1:64297 #4 MOVEMENT -> STATE id=1 pos=(3,1,1) shots=1 score=2 team=2
-127.0.0.1:64297 #5 SHOOT weapon=1 -> STATE id=1 pos=(3,1,1) shots=2 score=2 team=2
-127.0.0.1:64297 #6 MOVEMENT -> STATE id=1 pos=(2.75,1,4) shots=2 score=2 team=2
-127.0.0.1:64297 #7 SHOOT weapon=2 -> STATE id=1 pos=(2.75,1,4) shots=3 score=3 team=3

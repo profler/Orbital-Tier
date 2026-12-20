@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 foreach(app IN ITEMS server client)
-    add_executable(${app} src/${app}.cpp)
+    add_executable(${app} ${app}/${app}.cpp)
     if(WIN32)
         target_link_libraries(${app} PRIVATE ws2_32)
     endif()

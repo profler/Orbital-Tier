@@ -1,0 +1,9 @@
+* text=auto
+*.bat text eol=crlf
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+*.png binary
+*.pdf binary

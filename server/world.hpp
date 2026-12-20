@@ -1,6 +1,6 @@
 #pragma once
 
-#include "protocol.hpp"
+#include "../src/protocol.hpp"
 #include <array>
 #include <chrono>
 #include <cmath>
