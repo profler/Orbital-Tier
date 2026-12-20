@@ -71,6 +71,7 @@ inline int run(const Config& cfg, const sockaddr_in& server) {
     if (cfg.intervalMs < 200 || cfg.intervalMs > 1000)
         throw std::invalid_argument("Measurement interval must be 200..1000 ms");
 
+    udp::TimerResolution timer(true);
     udp::Socket socket;
     telemetry::Telemetry meter(cfg.id);
     const auto start = udp::nowUs();

@@ -124,6 +124,7 @@ int main(int argc, char** argv) try {
             return 0;
         } else throw std::invalid_argument("Unknown option: " + key);
     }
+    udp::TimerResolution timer(profile != "baseline" && profile != "loss_5");
     GameServer server(profile, seed);
     server.run(host, port, logPath);
 } catch (const std::exception& e) {
