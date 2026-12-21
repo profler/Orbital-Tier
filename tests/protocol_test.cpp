@@ -7,13 +7,14 @@ using namespace wire;
 
 // Независимые образцы из docs/Protocol_Specification.md (Python struct + zlib).
 const Bytes samplePing{
-    0x04, 0xfa, 0xce, 0, 8, 0, 2, 1, 2, 3, 4, 5, 6, 7, 8
+    0x04, 0xfa, 0xce, 0, 8, 0, 3, 0, 1, 2, 3, 4, 5, 6, 7, 8
 };
 const Bytes samplePong{
-    0x05, 0xfa, 0xce, 0, 24, 0, 2, 1, 2, 3, 4, 5, 6, 7, 8,
+    0x05, 0xfa, 0xce, 0, 24, 0, 3, 0, 1, 2, 3, 4, 5, 6, 7, 8,
     0, 0, 0, 0, 0, 0x0f, 0x42, 0x40, 0, 0, 0, 0, 0, 0x10, 0x05, 0x90
 };
-const Bytes sampleShot{3, 0, 3, 0, 1, 0, 2, 0x90, 0xb4, 0x9f, 0x55, 1};
+const Bytes sampleShot{3, 0, 3, 0, 1, 0, 3, 1, 0xbf, 0x56, 0xa4, 0xc8, 1};
+const Bytes sampleAck{6, 0xfa, 0xce, 0, 2, 0, 3, 0, 0xfa, 0xce};
 constexpr uint64_t clientUs = 0x0102030405060708ULL;
 
 void require(bool condition, const char* message) {
@@ -53,7 +54,7 @@ void gamePackets() {
     require(encode({PacketType::SHOOT, 3, {1}}) == sampleShot, "game CRC and version");
     std::string reason;
     const auto shot = decode(sampleShot, reason);
-    require(shot && shot->sequence == 3 && shot->type == PacketType::SHOOT &&
+    require(shot && shot->requiresAck && shot->sequence == 3 && shot->type == PacketType::SHOOT &&
             shot->payload == Bytes{1}, "read SHOOT");
     const auto position = movement({2.5f, 1, -3.25f});
     require(position == Bytes{0x40,0x20,0,0, 0x3f,0x80,0,0, 0xc0,0x50,0,0}, "float32 bytes");
@@ -68,8 +69,35 @@ void gamePackets() {
     }
 }
 
+void ackPackets() {
+    std::string reason;
+    require(encode(ack(0xface)) == sampleAck, "ACK bytes");
+    const auto packet = decode(sampleAck, reason);
+    require(packet && !packet->requiresAck && packet->type == PacketType::ACK &&
+            readAck(packet->payload)->acknowledgedSequence == 0xface, "ACK payload");
+    for (auto seq : {0, 65535}) {
+        const auto valid = decode(encode(ack(static_cast<uint16_t>(seq))), reason);
+        require(valid && valid->sequence == seq, "ACK sequence boundary");
+    }
+    auto wrong = sampleAck;
+    wrong.back() ^= 1;
+    expectDrop(wrong);
+    wrong = sampleAck;
+    wrong[4] = 1;
+    wrong.pop_back();
+    expectDrop(wrong);
+    for (const Bytes* bytes : {&sampleAck, &samplePing, &samplePong, &sampleShot}) {
+        wrong = *bytes;
+        wrong[7] ^= 1;
+        expectDrop(wrong);
+        wrong[7] = 2;
+        expectDrop(wrong);
+    }
+    require(!readAck({}) && !readAck({0, 1, 2}), "invalid ACK size");
+}
+
 void invalidPackets() {
-    for (const Bytes* bytes : {&samplePing, &samplePong, &sampleShot}) {
+    for (const Bytes* bytes : {&samplePing, &samplePong, &sampleShot, &sampleAck}) {
         for (size_t n = 0; n < bytes->size(); ++n)
             expectDrop(Bytes(bytes->begin(), bytes->begin() + n));
         auto wrong = *bytes;
@@ -92,10 +120,10 @@ void invalidPackets() {
     wrong[0] = static_cast<uint8_t>(PacketType::PING);
     expectDrop(wrong);
     wrong = samplePong;
-    wrong[15] = 1; // часы сервера идут назад
+    wrong[16] = 1; // часы сервера идут назад
     expectDrop(wrong);
     expectDrop(Bytes(maxDatagramSize + 1));
-    require(!ReadU16(samplePing, 14) && !ReadU64(samplePing, 8) &&
+    require(!ReadU16(samplePing, 15) && !ReadU64(samplePing, 9) &&
             !ReadU16(samplePing, SIZE_MAX) && !ReadU64(samplePing, SIZE_MAX),
             "unchecked integer read");
     require(!readPing(Bytes(7)) && !readPing(Bytes(9)) &&
@@ -107,8 +135,9 @@ void invalidPackets() {
 int main() try {
     timePackets();
     gamePackets();
+    ackPackets();
     invalidPackets();
-    std::cout << "OK protocol: PING/PONG, game packets, byte order, CRC32, invalid datagrams\n";
+    std::cout << "OK protocol: ACK, PING/PONG, game packets, byte order, CRC32, invalid datagrams\n";
 } catch (const std::exception& e) {
     std::cerr << "FAIL protocol: " << e.what() << '\n';
     return 1;

@@ -57,17 +57,23 @@ class GameServer {
             else log(peer + " DROP queue full");
             return;
         }
-        if (request->type == wire::PacketType::PONG || request->type == wire::PacketType::STATE ||
+        if (request->type == wire::PacketType::ACK || request->type == wire::PacketType::PONG || request->type == wire::PacketType::STATE ||
             request->type == wire::PacketType::ERROR_REPLY) {
             log(peer + " DROP unexpected response");
             return;
         }
-        const auto reply = world.process(peer, *request);
+        // Каждый корректный экземпляр SHOOT получает ACK до обращения к миру,
+        // включая повторы и команды, которые будут отклонены игровой логикой.
+        if (request->requiresAck)
+            socket.send(datagram.peer, wire::encode(wire::ack(request->sequence)));
+        bool replayed = false;
+        const auto reply = world.process(peer, *request, Clock::now(), &replayed);
         std::ostringstream line;
         line << peer << " #" << request->sequence << ' ' << wire::name(request->type);
         // Логируем игровые параметры, но никогда не записываем содержимое AUTH.
         if (request->type == wire::PacketType::SHOOT && request->payload.size() == 1)
             line << " weapon=" << int(request->payload[0]);
+        if (replayed) line << " DUPLICATE";
         line << " -> " << wire::name(reply.type);
         if (reply.type == wire::PacketType::STATE) {
             const auto s = wire::readState(reply.payload).value();

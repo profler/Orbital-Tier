@@ -17,17 +17,25 @@ foreach(app IN ITEMS server client)
     endif()
 endforeach()
 
+add_library(reliability STATIC reliability/reliable_channel.cpp reliability/adaptive_timeout.cpp)
+target_link_libraries(client PRIVATE reliability)
+
 include(CTest)
 if(BUILD_TESTING)
-    foreach(test IN ITEMS protocol_test telemetry_test)
+    foreach(test IN ITEMS protocol_test telemetry_test test_reliable_channel)
         add_executable(${test} tests/${test}.cpp)
         add_test(NAME ${test} COMMAND ${test})
     endforeach()
-    find_package(Python3 COMPONENTS Interpreter)
+    target_link_libraries(test_reliable_channel PRIVATE reliability)
+    find_package(Python3 3.9 COMPONENTS Interpreter)
     if(Python3_Interpreter_FOUND)
         add_test(NAME game_udp COMMAND ${Python3_EXECUTABLE}
             ${CMAKE_SOURCE_DIR}/tests/integration.py $<TARGET_FILE:server>)
         add_test(NAME latency_udp COMMAND ${Python3_EXECUTABLE}
             ${CMAKE_SOURCE_DIR}/tests/latency_integration.py $<TARGET_FILE:server> $<TARGET_FILE:client>)
+        add_test(NAME reliability_udp COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/reliability_integration.py $<TARGET_FILE:server> $<TARGET_FILE:client>)
+        add_test(NAME latency_csv COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/check_samples.py)
+        add_test(NAME reliability_csv COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/check_reliability.py)
     endif()
 endif()

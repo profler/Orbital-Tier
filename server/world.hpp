@@ -4,6 +4,7 @@
 #include <array>
 #include <chrono>
 #include <cmath>
+#include <deque>
 
 struct Player {
     wire::Position position{};
@@ -35,6 +36,20 @@ struct Session {
     uint16_t lastSequence = 0;
     Clock::time_point lastActive{};
 
+    struct Shot {
+        uint16_t sequence;
+        uint8_t weapon;
+        wire::Packet response;
+    };
+    // Последние 64 номера этой сессии, в том числе при переходе 65535 -> 0.
+    std::deque<Shot> recent;
+    void advance(uint16_t next, Clock::time_point now) {
+        while (!recent.empty() && static_cast<uint16_t>(next - recent.front().sequence) >= 64)
+            recent.pop_front();
+        lastSequence = next;
+        lastActive = now;
+    }
+
     bool accepts(uint16_t next) const {
         // Вычитание по модулю 2^16 допускает переход 65535 -> 0.
         const auto delta = static_cast<uint16_t>(next - lastSequence);
@@ -51,7 +66,8 @@ class GameWorld {
 
 public:
     wire::Packet process(const std::string& peer, const wire::Packet& request,
-                         Clock::time_point now = Clock::now()) {
+                         Clock::time_point now = Clock::now(), bool* replayed = nullptr) {
+        if (replayed) *replayed = false;
         using namespace wire;
         const auto error = [&](Error code) {
             return Packet{PacketType::ERROR_REPLY, request.sequence, {static_cast<uint8_t>(code)}};
@@ -83,6 +99,14 @@ public:
         }
 
         auto& session = sessions[index];
+        if (request.type == PacketType::SHOOT && request.payload.size() == 1) {
+            for (const auto& shot : session.recent) {
+                if (shot.sequence != request.sequence) continue;
+                if (shot.weapon != request.payload[0]) return error(Error::OldSequence);
+                if (replayed) *replayed = true;
+                return shot.response;
+            }
+        }
         if (!session.endpoint.empty() && !session.accepts(request.sequence))
             return error(Error::OldSequence);
 
@@ -95,9 +119,13 @@ public:
             if (request.payload.size() != 1 || !player.shoot(request.payload[0]))
                 return error(Error::InvalidData);
         }
-        session = {peer, request.sequence, now};
+        session.endpoint = peer;
+        session.advance(request.sequence, now);
         const State snapshot{static_cast<uint8_t>(index + 1), player.position, player.shots,
                              player.score, players[0].score + players[1].score};
-        return {PacketType::STATE, request.sequence, state(snapshot)};
+        Packet reply{PacketType::STATE, request.sequence, state(snapshot)};
+        if (request.type == PacketType::SHOOT)
+            session.recent.push_back({request.sequence, request.payload[0], reply});
+        return reply;
     }
 };

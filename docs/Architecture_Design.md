@@ -1,6 +1,34 @@
 # «Орбитальный тир» — архитектура приложения
 
-## Изменения в практической работе № 2
+## Доставка выстрела в ПР № 3
+
+[Exchange](../client/delivery.hpp) владеет сокетом и ждёт результат команды.
+[Менеджер доставки](../reliability/reliable_channel.hpp) хранит байты до ACK.
+[Таймер](../reliability/adaptive_timeout.cpp) использует общий с телеметрией расчёт
+SRTT. Оба класса получают время от клиента. Игровая сессия хранит окно последних
+номеров и возвращает сохранённые снимки при повторных выстрелах.
+
+```mermaid
+sequenceDiagram
+    participant C as Клиент
+    participant S as Сервер
+    participant W as GameWorld
+    C->>S: SHOOT № 3
+    S--xC: ACK № 3 потерян
+    S->>W: Проверить сессию и засчитать выстрел
+    W-->>S: Сохранить STATE № 3
+    S-->>C: STATE № 3
+    Note over C: Истёк RTO
+    C->>S: Та же дейтаграмма SHOOT № 3
+    S-->>C: ACK № 3
+    S->>W: Найти номер и оружие в окне
+    W-->>S: Извлечь сохранённый STATE
+    S-->>C: STATE № 3
+```
+
+[Результаты и ограничения](Reliability_Protocol.md)
+
+## Телеметрия из практической работы № 2
 
 В режиме измерения [клиент](../client/measurement.hpp) планирует PING независимо от предыдущего ответа. [Транспорт](../transport/udp.hpp) обслуживает сокет, [протокол](../protocol/protocol.hpp) проверяет пакет, [телеметрия](Telemetry.md) сопоставляет номер и метку. Серверный [эмулятор](../server/emulator.hpp) планирует отправку PONG или пропуск ответа. Эта ветвь не создаёт игровых сессий и не изменяет счёт.
 
@@ -40,11 +68,11 @@ sequenceDiagram
 
 ```text
 Клиент 1   ── AUTH / MOVEMENT / SHOOT ──►  ┌─────────────────┐
-           ◄────── STATE / ERROR ────────  │                 │
+           ◄────── ACK / STATE / ERROR ──  │                 │
                                            │   GameServer    │
                                            │   UDP :40000    │
 Клиент 2   ── AUTH / MOVEMENT / SHOOT ──►  │                 │
-           ◄────── STATE / ERROR ────────  └────────┬────────┘
+           ◄────── ACK / STATE / ERROR ──  └────────┬────────┘
                                                     │
                                                GameWorld
                                         Player × 2, Session × 2
@@ -61,7 +89,7 @@ classDiagram
         +sendCommand(type, data)
         +demo(intervalMs)
         +manual(user)
-        -receiveReply()
+        -Exchange link
     }
     class Socket {
         +bindTo(local)
@@ -72,6 +100,7 @@ classDiagram
         +PacketType type
         +uint16_t sequence
         +Bytes payload
+        +bool requiresAck
     }
     class GameServer {
         +run(host, port, logPath)
@@ -94,7 +123,10 @@ classDiagram
         +move(next)
         +shoot(weaponId)
     }
-    GameClient *-- Socket
+    GameClient *-- Exchange
+    Exchange *-- Socket
+    Exchange *-- ReliableChannel
+    Exchange *-- AdaptiveTimeout
     GameClient ..> Packet
     GameServer *-- Socket
     GameServer ..> Packet
@@ -117,10 +149,10 @@ classDiagram
 ## Обработка выстрела
 
 1. Клиент отправляет `SHOOT` с идентификатором оружия. Координаты уже переданы командой `MOVEMENT`.
-2. Сервер проверяет заголовок и CRC32, затем находит сессию по IP-адресу и порту. Повторный или устаревший номер отклоняется до изменения мира.
+2. Сервер проверяет заголовок и CRC32, отправляет ACK, затем находит сессию по IP-адресу и порту. Совпадающий дубль получает исходный STATE, устаревший номер вне окна отклоняется.
 3. Метод `Player::shoot` проверяет тип оружия и положение пилота относительно мишени. Для луча 1 радиус допуска равен 0,5 м, для луча 2 — 1 м.
 4. Сервер складывает личные очки двух игроков и возвращает `STATE` с номером запроса. Для позиции (3, 1, 1) расстояние до центра в плоскости XY равно 1 м. Узкий луч промахнётся, широкий принесёт 1 очко.
-5. Если ответ потерялся, клиент сообщает о тайм-ауте. Следующая успешная команда даст актуальное состояние. Автоматического повтора выстрела нет.
+5. По истечении RTO без ACK клиент повторяет исходный пакет. После пяти попыток без подтверждения он сообщает об ошибке. Следующий STATE уточняет положение и счёт.
 
 ## Границы прототипа
 

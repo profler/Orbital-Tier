@@ -12,8 +12,8 @@ from pathlib import Path
 
 
 HOST = "127.0.0.1"
-PING = struct.Struct("!BHHHQ")
-PONG = struct.Struct("!BHHHQQQ")
+PING = struct.Struct("!BHHHBQ")
+PONG = struct.Struct("!BHHHBQQQ")
 
 
 def check(ok, detail):
@@ -21,8 +21,8 @@ def check(ok, detail):
         raise AssertionError(detail)
 
 
-def pong(seq, stamp, version=2):
-    return PONG.pack(5, seq, 24, version, stamp, 100, 150)
+def pong(seq, stamp, version=3):
+    return PONG.pack(5, seq, 24, version, 0, stamp, 100, 150)
 
 
 def check_server(exe, work):
@@ -41,9 +41,9 @@ def check_server(exe, work):
                 raise TimeoutError("Нет записи LISTEN")
 
             stamp = 0x0102030405060708
-            ping = PING.pack(4, 42, 8, 2, stamp)
-            invalid = [ping[:5], ping[:-1], PING.pack(4, 42, 8, 1, stamp),
-                       PING.pack(77, 42, 8, 2, stamp), pong(42, stamp)]
+            ping = PING.pack(4, 42, 8, 3, 0, stamp)
+            invalid = [ping[:5], ping[:-1], PING.pack(4, 42, 8, 1, 0, stamp),
+                       PING.pack(77, 42, 8, 3, 0, stamp), pong(42, stamp)]
             with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
                 sock.connect((HOST, port))
                 sock.settimeout(0.2)
@@ -57,8 +57,8 @@ def check_server(exe, work):
                     raise AssertionError(f"Ответ на ошибочный пакет {reply.hex()}")
                 sock.settimeout(2)
                 sock.send(ping)
-                kind, seq, size, version, echo, start, end = PONG.unpack(sock.recv(65535))
-                check((kind, seq, size, version, echo) == (5, 42, 24, 2, stamp) and start <= end,
+                kind, seq, size, version, flag, echo, start, end = PONG.unpack(sock.recv(65535))
+                check((kind, seq, size, version, flag, echo) == (5, 42, 24, 3, 0, stamp) and start <= end,
                       "Неверные поля PONG")
         finally:
             if proc.poll() is None:
@@ -80,8 +80,8 @@ def check_client(exe, work):
             try:
                 for i in range(2):
                     data, peer = sock.recvfrom(65535)
-                    kind, seq, size, version, stamp = PING.unpack(data)
-                    check((kind, size, version) == (4, 8, 2), data.hex())
+                    kind, seq, size, version, flag, stamp = PING.unpack(data)
+                    check((kind, size, version, flag) == (4, 8, 3, 0), data.hex())
                     if i == 0:
                         first = seq
                         for reply in (pong(seq, stamp, 1), pong(seq, stamp ^ 1),

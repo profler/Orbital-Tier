@@ -1,5 +1,6 @@
 #include "../transport/options.hpp"
 #include "measurement.hpp"
+#include "delivery.hpp"
 #include "../transport/udp.hpp"
 #include <chrono>
 #include <iomanip>
@@ -18,6 +19,8 @@ struct Options {
     wire::Credentials user{"pilot1", "pulse1"};
     int intervalMs = 1000;
     bool manual = false;
+    int maxAttempts = 5;
+    std::string series;
 };
 
 const char* errorMessage(uint8_t code) {
@@ -32,40 +35,34 @@ const char* errorMessage(uint8_t code) {
 }
 
 class GameClient {
-    udp::Socket socket;
-    sockaddr_in server;
+    delivery::Exchange link;
     uint16_t sequence = 0;
     std::optional<wire::State> last;
-
-    std::optional<wire::Packet> receiveReply() {
-        const auto deadline = Clock::now() + 500ms;
-        while (Clock::now() < deadline) {
-            const auto left = std::chrono::ceil<std::chrono::milliseconds>(deadline - Clock::now());
-            if (left.count() <= 0) break;
-            auto datagram = socket.receive(static_cast<int>(left.count()));
-            if (!datagram) break;
-            if (datagram->peer.sin_port != server.sin_port ||
-                datagram->peer.sin_addr.s_addr != server.sin_addr.s_addr) continue;
-            std::string reason;
-            auto reply = wire::decode(datagram->bytes, reason);
-            if (!reply) { std::cerr << "DROP " << reason << '\n'; continue; }
-            if (reply->sequence == sequence) return reply;
-        }
-        return std::nullopt;
-    }
+    int shotsSent = 0;
 
 public:
-    explicit GameClient(const Options& cfg) : server(udp::endpoint(cfg.host, cfg.port)) {}
+    explicit GameClient(const Options& cfg)
+        : link(udp::endpoint(cfg.host, cfg.port), cfg.maxAttempts) {}
 
-    bool sendCommand(PacketType type, const wire::Bytes& data) {
-        socket.send(server, wire::encode({type, ++sequence, data}));
+    bool sendCommand(PacketType type, const wire::Bytes& data, delivery::Journal* log = nullptr) {
+        std::optional<double> ping;
+        const bool reliable = type == PacketType::SHOOT;
+        if (reliable && shotsSent++ % 10 == 0) ping = link.probe();
+        ++sequence;
         std::cout << '#' << sequence << "  " << std::left << std::setw(9) << wire::name(type);
         if (type == PacketType::SHOOT) std::cout << " " << int(data[0]);
         else std::cout << "  ";
         std::cout << " -> " << std::flush;
-        const auto reply = receiveReply();
+        const auto result = link.send({type, sequence, data, reliable});
+        if (log) log->write(shotsSent, sequence, result, ping, link.timer());
+        const auto& reply = result.reply;
+        if (reliable) {
+            if (result.ackMs) std::cout << "ACK " << *result.ackMs << " ms  ";
+            else std::cout << "failed  ";
+        }
         if (!reply) {
-            std::cout << "Нет ответа от сервера. Проверьте адрес и порт.\n";
+            std::cout << (result.ackMs ? "Нет снимка состояния после ACK.\n" :
+                          "Нет ответа от сервера. Проверьте адрес и порт.\n");
             last.reset();
             return false;
         }
@@ -90,7 +87,18 @@ public:
         }
         std::cout << std::endl;
         last = state;
-        return true;
+        return !reliable || result.ackMs.has_value();
+    }
+
+    int experiment(const std::string& id, int count, const std::string& path) {
+        delivery::Journal csv(id, path);
+        if (!sendCommand(PacketType::MOVEMENT, wire::movement({2, 1, 0}))) return 1;
+        bool ok = true;
+        for (int i = 0; i < count; ++i)
+            if (!sendCommand(PacketType::SHOOT, {1}, &csv)) ok = false;
+        std::cout << "series=" << id << " sent=" << count << " failed=" << link.failed()
+                  << " final_rto_ms=" << link.timer().RtoMs() << std::endl;
+        return ok ? 0 : (link.failed() ? 2 : 1);
     }
 
     bool demo(int intervalMs) {
@@ -148,6 +156,11 @@ int main(int argc, char** argv) try {
         else if (key == "--login") cfg.user.login = argument(i, argc, argv);
         else if (key == "--password") cfg.user.password = argument(i, argc, argv);
         else if (key == "--measure") { latency = true; measure.id = argument(i, argc, argv); }
+        else if (key == "--reliable") {
+            cfg.series = argument(i, argc, argv);
+            if (cfg.series.empty()) throw std::invalid_argument("Empty ID");
+        }
+        else if (key == "--max-attempts") cfg.maxAttempts = number(argument(i, argc, argv), 1, 20);
         else if (key == "--csv") measure.csvPath = argument(i, argc, argv);
         else if (key == "--count") measure.count = number(argument(i, argc, argv), 1, 100000);
         else if (key == "--interval") {
@@ -157,12 +170,15 @@ int main(int argc, char** argv) try {
         else if (key == "--manual") cfg.manual = true;
         else if (key == "--help") {
             std::cout << "client [--host IPv4] [--port N] [--login NAME] [--password PASS]\n"
-                      << "       [--interval 20..20000] [--manual]\n"
+                      << "       [--interval 20..20000] [--manual] [--max-attempts 1..20]\n"
+                      << "client --reliable ID [--count 100] [--csv samples.csv] [--max-attempts 5]\n"
                       << "client --measure ID [--host IPv4] [--port N] [--csv samples.csv]\n"
                       << "       [--count 100] [--interval 200..1000]\n";
             return 0;
         } else throw std::invalid_argument("Unknown option: " + key);
     }
+    if (!cfg.series.empty() && (cfg.manual || latency || explicitInterval))
+        throw std::invalid_argument("--reliable is sequential and conflicts with --manual/--measure/--interval");
     if (latency) {
         if (cfg.manual) throw std::invalid_argument("--manual conflicts with --measure");
         if (explicitInterval) measure.intervalMs = cfg.intervalMs;
@@ -171,8 +187,10 @@ int main(int argc, char** argv) try {
     std::cout << "\nОРБИТАЛЬНЫЙ ТИР  |  " << cfg.user.login << "  |  UDP "
               << cfg.host << ':' << cfg.port << "\n"
               << "Мишень (2, 1, 10). Узкий луч даёт 2 очка, широкий — 1.\n\n";
+    udp::TimerResolution timer(true);
     GameClient client(cfg);
     if (!client.sendCommand(PacketType::AUTH, wire::auth(cfg.user))) return 1;
+    if (!cfg.series.empty()) return client.experiment(cfg.series, measure.count, measure.csvPath);
     if (cfg.manual) client.manual(cfg.user);
     else if (!client.demo(cfg.intervalMs)) return 1;
     std::cout << "\nСеанс завершён.\n";

@@ -8,3 +8,5 @@ CMakeLists.txt text eol=lf
 *.csv text eol=lf
 *.png binary
 *.pdf binary
+*.sh text eol=lf
+*.txt text eol=lf

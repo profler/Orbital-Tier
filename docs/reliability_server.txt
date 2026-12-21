@@ -1,0 +1,713 @@
+[baseline]
+LISTEN 127.0.0.1:42093
+127.0.0.1:34727 #1 AUTH -> STATE id=1 pos=(0,0,0) shots=0 score=0 team=0
+127.0.0.1:34727 #2 MOVEMENT -> STATE id=1 pos=(2,1,0) shots=0 score=0 team=0
+127.0.0.1:34727 #1 PING -> PONG server_us=1
+127.0.0.1:34727 #3 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=1 score=2 team=2
+127.0.0.1:34727 #4 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=2 score=4 team=4
+127.0.0.1:34727 #5 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=3 score=6 team=6
+127.0.0.1:34727 #6 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=4 score=8 team=8
+127.0.0.1:34727 #7 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=5 score=10 team=10
+127.0.0.1:34727 #8 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=6 score=12 team=12
+127.0.0.1:34727 #9 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=7 score=14 team=14
+127.0.0.1:34727 #10 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=8 score=16 team=16
+127.0.0.1:34727 #11 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=9 score=18 team=18
+127.0.0.1:34727 #12 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=10 score=20 team=20
+127.0.0.1:34727 #2 PING -> PONG server_us=1
+127.0.0.1:34727 #13 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=11 score=22 team=22
+127.0.0.1:34727 #14 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=12 score=24 team=24
+127.0.0.1:34727 #15 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=13 score=26 team=26
+127.0.0.1:34727 #16 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=14 score=28 team=28
+127.0.0.1:34727 #17 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=15 score=30 team=30
+127.0.0.1:34727 #18 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=16 score=32 team=32
+127.0.0.1:34727 #19 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=17 score=34 team=34
+127.0.0.1:34727 #20 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=18 score=36 team=36
+127.0.0.1:34727 #21 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=19 score=38 team=38
+127.0.0.1:34727 #22 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=20 score=40 team=40
+127.0.0.1:34727 #3 PING -> PONG server_us=0
+127.0.0.1:34727 #23 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=21 score=42 team=42
+127.0.0.1:34727 #24 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=22 score=44 team=44
+127.0.0.1:34727 #25 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=23 score=46 team=46
+127.0.0.1:34727 #26 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=24 score=48 team=48
+127.0.0.1:34727 #27 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=25 score=50 team=50
+127.0.0.1:34727 #28 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=26 score=52 team=52
+127.0.0.1:34727 #29 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=27 score=54 team=54
+127.0.0.1:34727 #30 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=28 score=56 team=56
+127.0.0.1:34727 #31 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=29 score=58 team=58
+127.0.0.1:34727 #32 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=30 score=60 team=60
+127.0.0.1:34727 #4 PING -> PONG server_us=0
+127.0.0.1:34727 #33 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=31 score=62 team=62
+127.0.0.1:34727 #34 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=32 score=64 team=64
+127.0.0.1:34727 #35 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=33 score=66 team=66
+127.0.0.1:34727 #36 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=34 score=68 team=68
+127.0.0.1:34727 #37 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=35 score=70 team=70
+127.0.0.1:34727 #38 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=36 score=72 team=72
+127.0.0.1:34727 #39 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=37 score=74 team=74
+127.0.0.1:34727 #40 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=38 score=76 team=76
+127.0.0.1:34727 #41 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=39 score=78 team=78
+127.0.0.1:34727 #42 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=40 score=80 team=80
+127.0.0.1:34727 #5 PING -> PONG server_us=0
+127.0.0.1:34727 #43 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=41 score=82 team=82
+127.0.0.1:34727 #44 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=42 score=84 team=84
+127.0.0.1:34727 #45 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=43 score=86 team=86
+127.0.0.1:34727 #46 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=44 score=88 team=88
+127.0.0.1:34727 #47 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=45 score=90 team=90
+127.0.0.1:34727 #48 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=46 score=92 team=92
+127.0.0.1:34727 #49 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=47 score=94 team=94
+127.0.0.1:34727 #50 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=48 score=96 team=96
+127.0.0.1:34727 #51 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=49 score=98 team=98
+127.0.0.1:34727 #52 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=50 score=100 team=100
+127.0.0.1:34727 #6 PING -> PONG server_us=1
+127.0.0.1:34727 #53 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=51 score=102 team=102
+127.0.0.1:34727 #54 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=52 score=104 team=104
+127.0.0.1:34727 #55 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=53 score=106 team=106
+127.0.0.1:34727 #56 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=54 score=108 team=108
+127.0.0.1:34727 #57 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=55 score=110 team=110
+127.0.0.1:34727 #58 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=56 score=112 team=112
+127.0.0.1:34727 #59 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=57 score=114 team=114
+127.0.0.1:34727 #60 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=58 score=116 team=116
+127.0.0.1:34727 #61 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=59 score=118 team=118
+127.0.0.1:34727 #62 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=60 score=120 team=120
+127.0.0.1:34727 #7 PING -> PONG server_us=1
+127.0.0.1:34727 #63 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=61 score=122 team=122
+127.0.0.1:34727 #64 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=62 score=124 team=124
+127.0.0.1:34727 #65 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=63 score=126 team=126
+127.0.0.1:34727 #66 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=64 score=128 team=128
+127.0.0.1:34727 #67 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=65 score=130 team=130
+127.0.0.1:34727 #68 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=66 score=132 team=132
+127.0.0.1:34727 #69 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=67 score=134 team=134
+127.0.0.1:34727 #70 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=68 score=136 team=136
+127.0.0.1:34727 #71 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=69 score=138 team=138
+127.0.0.1:34727 #72 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=70 score=140 team=140
+127.0.0.1:34727 #8 PING -> PONG server_us=1
+127.0.0.1:34727 #73 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=71 score=142 team=142
+127.0.0.1:34727 #74 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=72 score=144 team=144
+127.0.0.1:34727 #75 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=73 score=146 team=146
+127.0.0.1:34727 #76 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=74 score=148 team=148
+127.0.0.1:34727 #77 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=75 score=150 team=150
+127.0.0.1:34727 #78 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=76 score=152 team=152
+127.0.0.1:34727 #79 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=77 score=154 team=154
+127.0.0.1:34727 #80 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=78 score=156 team=156
+127.0.0.1:34727 #81 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=79 score=158 team=158
+127.0.0.1:34727 #82 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=80 score=160 team=160
+127.0.0.1:34727 #9 PING -> PONG server_us=5
+127.0.0.1:34727 #83 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=81 score=162 team=162
+127.0.0.1:34727 #84 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=82 score=164 team=164
+127.0.0.1:34727 #85 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=83 score=166 team=166
+127.0.0.1:34727 #86 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=84 score=168 team=168
+127.0.0.1:34727 #87 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=85 score=170 team=170
+127.0.0.1:34727 #88 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=86 score=172 team=172
+127.0.0.1:34727 #89 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=87 score=174 team=174
+127.0.0.1:34727 #90 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=88 score=176 team=176
+127.0.0.1:34727 #91 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=89 score=178 team=178
+127.0.0.1:34727 #92 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=90 score=180 team=180
+127.0.0.1:34727 #10 PING -> PONG server_us=0
+127.0.0.1:34727 #93 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=91 score=182 team=182
+127.0.0.1:34727 #94 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=92 score=184 team=184
+127.0.0.1:34727 #95 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=93 score=186 team=186
+127.0.0.1:34727 #96 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=94 score=188 team=188
+127.0.0.1:34727 #97 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=95 score=190 team=190
+127.0.0.1:34727 #98 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=96 score=192 team=192
+127.0.0.1:34727 #99 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=97 score=194 team=194
+127.0.0.1:34727 #100 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=98 score=196 team=196
+127.0.0.1:34727 #101 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=99 score=198 team=198
+127.0.0.1:34727 #102 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=100 score=200 team=200
+[loss_5]
+LISTEN 127.0.0.1:58553
+127.0.0.1:54302 #1 AUTH -> STATE id=1 pos=(0,0,0) shots=0 score=0 team=0
+127.0.0.1:54302 #2 MOVEMENT -> STATE id=1 pos=(2,1,0) shots=0 score=0 team=0
+127.0.0.1:54302 #1 PING -> PONG server_us=2
+127.0.0.1:54302 #3 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=1 score=2 team=2
+127.0.0.1:54302 #4 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=2 score=4 team=4
+127.0.0.1:54302 #5 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=3 score=6 team=6
+127.0.0.1:54302 #6 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=4 score=8 team=8
+127.0.0.1:54302 #7 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=5 score=10 team=10
+127.0.0.1:54302 #8 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=6 score=12 team=12
+127.0.0.1:54302 #9 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=7 score=14 team=14
+127.0.0.1:54302 #10 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=8 score=16 team=16
+127.0.0.1:54302 #11 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=9 score=18 team=18
+127.0.0.1:54302 #12 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=10 score=20 team=20
+127.0.0.1:54302 #2 PING -> PONG server_us=2
+127.0.0.1:54302 #13 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=11 score=22 team=22
+127.0.0.1:54302 #14 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=12 score=24 team=24
+127.0.0.1:54302 #15 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=13 score=26 team=26
+127.0.0.1:54302 #16 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=14 score=28 team=28
+127.0.0.1:54302 #17 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=15 score=30 team=30
+127.0.0.1:54302 #18 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=16 score=32 team=32
+127.0.0.1:54302 #19 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=17 score=34 team=34
+127.0.0.1:54302 #20 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=18 score=36 team=36
+127.0.0.1:54302 #21 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=19 score=38 team=38
+127.0.0.1:54302 #22 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=20 score=40 team=40
+127.0.0.1:54302 #3 PING -> PONG server_us=0
+127.0.0.1:54302 #23 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=21 score=42 team=42
+127.0.0.1:54302 #24 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=22 score=44 team=44
+127.0.0.1:54302 #25 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=23 score=46 team=46
+127.0.0.1:54302 #26 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=24 score=48 team=48
+127.0.0.1:54302 #27 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=25 score=50 team=50
+127.0.0.1:54302 #28 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=26 score=52 team=52
+127.0.0.1:54302 #29 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=27 score=54 team=54
+127.0.0.1:54302 #30 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=28 score=56 team=56
+127.0.0.1:54302 #31 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=29 score=58 team=58
+127.0.0.1:54302 #32 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=30 score=60 team=60
+127.0.0.1:54302 #4 PING -> PONG server_us=2
+127.0.0.1:54302 #33 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=31 score=62 team=62
+127.0.0.1:54302 #34 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=32 score=64 team=64
+127.0.0.1:54302 #35 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=33 score=66 team=66
+127.0.0.1:54302 #36 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=34 score=68 team=68
+127.0.0.1:54302 #37 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=35 score=70 team=70
+127.0.0.1:54302 #38 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=36 score=72 team=72
+127.0.0.1:54302 #39 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=37 score=74 team=74
+127.0.0.1:54302 #39 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=37 score=74 team=74
+127.0.0.1:54302 #40 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=38 score=76 team=76
+127.0.0.1:54302 #41 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=39 score=78 team=78
+127.0.0.1:54302 #42 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=40 score=80 team=80
+127.0.0.1:54302 #5 PING -> PONG server_us=1
+127.0.0.1:54302 #43 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=41 score=82 team=82
+127.0.0.1:54302 #44 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=42 score=84 team=84
+127.0.0.1:54302 #45 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=43 score=86 team=86
+127.0.0.1:54302 #46 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=44 score=88 team=88
+127.0.0.1:54302 #47 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=45 score=90 team=90
+127.0.0.1:54302 #48 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=46 score=92 team=92
+127.0.0.1:54302 #49 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=47 score=94 team=94
+127.0.0.1:54302 #50 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=48 score=96 team=96
+127.0.0.1:54302 #51 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=49 score=98 team=98
+127.0.0.1:54302 #52 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=50 score=100 team=100
+127.0.0.1:54302 #6 PING -> PONG server_us=0
+127.0.0.1:54302 #53 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=51 score=102 team=102
+127.0.0.1:54302 #54 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=52 score=104 team=104
+127.0.0.1:54302 #55 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=53 score=106 team=106
+127.0.0.1:54302 #56 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=54 score=108 team=108
+127.0.0.1:54302 #57 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=55 score=110 team=110
+127.0.0.1:54302 #58 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=56 score=112 team=112
+127.0.0.1:54302 #59 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=57 score=114 team=114
+127.0.0.1:54302 #60 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=58 score=116 team=116
+127.0.0.1:54302 #61 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=59 score=118 team=118
+127.0.0.1:54302 #62 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=60 score=120 team=120
+127.0.0.1:54302 #7 PING -> PONG server_us=1
+127.0.0.1:54302 #63 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=61 score=122 team=122
+127.0.0.1:54302 #64 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=62 score=124 team=124
+127.0.0.1:54302 #65 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=63 score=126 team=126
+127.0.0.1:54302 #66 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=64 score=128 team=128
+127.0.0.1:54302 #67 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=65 score=130 team=130
+127.0.0.1:54302 #68 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=66 score=132 team=132
+127.0.0.1:54302 #69 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=67 score=134 team=134
+127.0.0.1:54302 #70 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=68 score=136 team=136
+127.0.0.1:54302 #71 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=69 score=138 team=138
+127.0.0.1:54302 #72 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=70 score=140 team=140
+127.0.0.1:54302 #8 PING -> PONG server_us=1
+127.0.0.1:54302 #73 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=71 score=142 team=142
+127.0.0.1:54302 #74 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=72 score=144 team=144
+127.0.0.1:54302 #75 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=73 score=146 team=146
+127.0.0.1:54302 #76 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=74 score=148 team=148
+127.0.0.1:54302 #77 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=75 score=150 team=150
+127.0.0.1:54302 #78 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=76 score=152 team=152
+127.0.0.1:54302 #79 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=77 score=154 team=154
+127.0.0.1:54302 #80 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=78 score=156 team=156
+127.0.0.1:54302 #81 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=79 score=158 team=158
+127.0.0.1:54302 #82 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=80 score=160 team=160
+127.0.0.1:54302 #9 PING -> PONG server_us=3
+127.0.0.1:54302 #83 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=81 score=162 team=162
+127.0.0.1:54302 #84 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=82 score=164 team=164
+127.0.0.1:54302 #85 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=83 score=166 team=166
+127.0.0.1:54302 #86 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=84 score=168 team=168
+127.0.0.1:54302 #87 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=85 score=170 team=170
+127.0.0.1:54302 #88 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=86 score=172 team=172
+127.0.0.1:54302 #89 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=87 score=174 team=174
+127.0.0.1:54302 #90 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=88 score=176 team=176
+127.0.0.1:54302 #91 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=89 score=178 team=178
+127.0.0.1:54302 #92 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=90 score=180 team=180
+127.0.0.1:54302 #10 PING -> PONG server_us=0
+127.0.0.1:54302 #93 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=91 score=182 team=182
+127.0.0.1:54302 #94 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=92 score=184 team=184
+127.0.0.1:54302 #95 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=93 score=186 team=186
+127.0.0.1:54302 #95 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=93 score=186 team=186
+127.0.0.1:54302 #96 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=94 score=188 team=188
+127.0.0.1:54302 #97 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=95 score=190 team=190
+127.0.0.1:54302 #98 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=96 score=192 team=192
+127.0.0.1:54302 #99 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=97 score=194 team=194
+127.0.0.1:54302 #100 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=98 score=196 team=196
+127.0.0.1:54302 #101 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=99 score=198 team=198
+127.0.0.1:54302 #102 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=100 score=200 team=200
+[loss_10]
+LISTEN 127.0.0.1:32825
+127.0.0.1:51223 #1 AUTH -> STATE id=1 pos=(0,0,0) shots=0 score=0 team=0
+127.0.0.1:51223 #2 MOVEMENT -> STATE id=1 pos=(2,1,0) shots=0 score=0 team=0
+127.0.0.1:51223 #1 PING -> PONG server_us=2
+127.0.0.1:51223 #3 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=1 score=2 team=2
+127.0.0.1:51223 #4 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=2 score=4 team=4
+127.0.0.1:51223 #5 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=3 score=6 team=6
+127.0.0.1:51223 #6 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=4 score=8 team=8
+127.0.0.1:51223 #6 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=4 score=8 team=8
+127.0.0.1:51223 #7 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=5 score=10 team=10
+127.0.0.1:51223 #8 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=6 score=12 team=12
+127.0.0.1:51223 #8 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=6 score=12 team=12
+127.0.0.1:51223 #9 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=7 score=14 team=14
+127.0.0.1:51223 #10 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=8 score=16 team=16
+127.0.0.1:51223 #11 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=9 score=18 team=18
+127.0.0.1:51223 #12 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=10 score=20 team=20
+127.0.0.1:51223 #2 PING -> PONG server_us=1
+127.0.0.1:51223 #13 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=11 score=22 team=22
+127.0.0.1:51223 #14 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=12 score=24 team=24
+127.0.0.1:51223 #15 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=13 score=26 team=26
+127.0.0.1:51223 #16 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=14 score=28 team=28
+127.0.0.1:51223 #17 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=15 score=30 team=30
+127.0.0.1:51223 #18 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=16 score=32 team=32
+127.0.0.1:51223 #19 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=17 score=34 team=34
+127.0.0.1:51223 #20 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=18 score=36 team=36
+127.0.0.1:51223 #21 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=19 score=38 team=38
+127.0.0.1:51223 #22 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=20 score=40 team=40
+127.0.0.1:51223 #3 PING -> PONG server_us=1
+127.0.0.1:51223 #23 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=21 score=42 team=42
+127.0.0.1:51223 #24 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=22 score=44 team=44
+127.0.0.1:51223 #25 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=23 score=46 team=46
+127.0.0.1:51223 #26 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=24 score=48 team=48
+127.0.0.1:51223 #27 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=25 score=50 team=50
+127.0.0.1:51223 #28 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=26 score=52 team=52
+127.0.0.1:51223 #29 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=27 score=54 team=54
+127.0.0.1:51223 #30 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=28 score=56 team=56
+127.0.0.1:51223 #31 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=29 score=58 team=58
+127.0.0.1:51223 #32 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=30 score=60 team=60
+127.0.0.1:51223 #4 PING -> PONG server_us=1
+127.0.0.1:51223 #33 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=31 score=62 team=62
+127.0.0.1:51223 #34 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=32 score=64 team=64
+127.0.0.1:51223 #35 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=33 score=66 team=66
+127.0.0.1:51223 #36 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=34 score=68 team=68
+127.0.0.1:51223 #37 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=35 score=70 team=70
+127.0.0.1:51223 #37 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=35 score=70 team=70
+127.0.0.1:51223 #38 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=36 score=72 team=72
+127.0.0.1:51223 #39 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=37 score=74 team=74
+127.0.0.1:51223 #40 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=38 score=76 team=76
+127.0.0.1:51223 #40 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=38 score=76 team=76
+127.0.0.1:51223 #41 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=39 score=78 team=78
+127.0.0.1:51223 #42 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=40 score=80 team=80
+127.0.0.1:51223 #5 PING -> PONG server_us=2
+127.0.0.1:51223 #43 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=41 score=82 team=82
+127.0.0.1:51223 #44 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=42 score=84 team=84
+127.0.0.1:51223 #45 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=43 score=86 team=86
+127.0.0.1:51223 #46 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=44 score=88 team=88
+127.0.0.1:51223 #47 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=45 score=90 team=90
+127.0.0.1:51223 #48 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=46 score=92 team=92
+127.0.0.1:51223 #49 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=47 score=94 team=94
+127.0.0.1:51223 #50 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=48 score=96 team=96
+127.0.0.1:51223 #51 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=49 score=98 team=98
+127.0.0.1:51223 #52 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=50 score=100 team=100
+127.0.0.1:51223 #6 PING -> PONG server_us=0
+127.0.0.1:51223 #53 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=51 score=102 team=102
+127.0.0.1:51223 #54 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=52 score=104 team=104
+127.0.0.1:51223 #55 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=53 score=106 team=106
+127.0.0.1:51223 #56 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=54 score=108 team=108
+127.0.0.1:51223 #57 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=55 score=110 team=110
+127.0.0.1:51223 #58 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=56 score=112 team=112
+127.0.0.1:51223 #59 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=57 score=114 team=114
+127.0.0.1:51223 #60 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=58 score=116 team=116
+127.0.0.1:51223 #61 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=59 score=118 team=118
+127.0.0.1:51223 #62 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=60 score=120 team=120
+127.0.0.1:51223 #7 PING -> PONG server_us=1
+127.0.0.1:51223 #63 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=61 score=122 team=122
+127.0.0.1:51223 #64 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=62 score=124 team=124
+127.0.0.1:51223 #65 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=63 score=126 team=126
+127.0.0.1:51223 #66 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=64 score=128 team=128
+127.0.0.1:51223 #67 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=65 score=130 team=130
+127.0.0.1:51223 #68 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=66 score=132 team=132
+127.0.0.1:51223 #69 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=67 score=134 team=134
+127.0.0.1:51223 #70 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=68 score=136 team=136
+127.0.0.1:51223 #71 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=69 score=138 team=138
+127.0.0.1:51223 #72 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=70 score=140 team=140
+127.0.0.1:51223 #8 PING -> PONG server_us=0
+127.0.0.1:51223 #73 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=71 score=142 team=142
+127.0.0.1:51223 #74 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=72 score=144 team=144
+127.0.0.1:51223 #75 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=73 score=146 team=146
+127.0.0.1:51223 #76 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=74 score=148 team=148
+127.0.0.1:51223 #77 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=75 score=150 team=150
+127.0.0.1:51223 #78 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=76 score=152 team=152
+127.0.0.1:51223 #79 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=77 score=154 team=154
+127.0.0.1:51223 #80 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=78 score=156 team=156
+127.0.0.1:51223 #81 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=79 score=158 team=158
+127.0.0.1:51223 #82 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=80 score=160 team=160
+127.0.0.1:51223 #9 PING -> PONG server_us=1
+127.0.0.1:51223 #83 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=81 score=162 team=162
+127.0.0.1:51223 #84 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=82 score=164 team=164
+127.0.0.1:51223 #85 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=83 score=166 team=166
+127.0.0.1:51223 #86 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=84 score=168 team=168
+127.0.0.1:51223 #87 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=85 score=170 team=170
+127.0.0.1:51223 #88 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=86 score=172 team=172
+127.0.0.1:51223 #89 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=87 score=174 team=174
+127.0.0.1:51223 #90 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=88 score=176 team=176
+127.0.0.1:51223 #91 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=89 score=178 team=178
+127.0.0.1:51223 #91 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=89 score=178 team=178
+127.0.0.1:51223 #92 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=90 score=180 team=180
+127.0.0.1:51223 #10 PING -> PONG server_us=2
+127.0.0.1:51223 #93 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=91 score=182 team=182
+127.0.0.1:51223 #94 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=92 score=184 team=184
+127.0.0.1:51223 #95 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=93 score=186 team=186
+127.0.0.1:51223 #96 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=94 score=188 team=188
+127.0.0.1:51223 #97 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=95 score=190 team=190
+127.0.0.1:51223 #98 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=96 score=192 team=192
+127.0.0.1:51223 #99 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=97 score=194 team=194
+127.0.0.1:51223 #100 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=98 score=196 team=196
+127.0.0.1:51223 #101 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=99 score=198 team=198
+127.0.0.1:51223 #102 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=100 score=200 team=200
+[loss_20]
+LISTEN 127.0.0.1:45531
+127.0.0.1:59989 #1 AUTH -> STATE id=1 pos=(0,0,0) shots=0 score=0 team=0
+127.0.0.1:59989 #2 MOVEMENT -> STATE id=1 pos=(2,1,0) shots=0 score=0 team=0
+127.0.0.1:59989 #1 PING -> PONG server_us=2
+127.0.0.1:59989 #3 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=1 score=2 team=2
+127.0.0.1:59989 #4 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=2 score=4 team=4
+127.0.0.1:59989 #5 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=3 score=6 team=6
+127.0.0.1:59989 #6 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=4 score=8 team=8
+127.0.0.1:59989 #7 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=5 score=10 team=10
+127.0.0.1:59989 #8 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=6 score=12 team=12
+127.0.0.1:59989 #8 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=6 score=12 team=12
+127.0.0.1:59989 #8 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=6 score=12 team=12
+127.0.0.1:59989 #9 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=7 score=14 team=14
+127.0.0.1:59989 #10 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=8 score=16 team=16
+127.0.0.1:59989 #11 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=9 score=18 team=18
+127.0.0.1:59989 #12 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=10 score=20 team=20
+127.0.0.1:59989 #2 PING -> PONG server_us=3
+127.0.0.1:59989 #13 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=11 score=22 team=22
+127.0.0.1:59989 #14 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=12 score=24 team=24
+127.0.0.1:59989 #15 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=13 score=26 team=26
+127.0.0.1:59989 #16 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=14 score=28 team=28
+127.0.0.1:59989 #17 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=15 score=30 team=30
+127.0.0.1:59989 #18 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=16 score=32 team=32
+127.0.0.1:59989 #19 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=17 score=34 team=34
+127.0.0.1:59989 #20 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=18 score=36 team=36
+127.0.0.1:59989 #21 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=19 score=38 team=38
+127.0.0.1:59989 #22 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=20 score=40 team=40
+127.0.0.1:59989 #3 PING -> PONG server_us=2
+127.0.0.1:59989 #23 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=21 score=42 team=42
+127.0.0.1:59989 #24 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=22 score=44 team=44
+127.0.0.1:59989 #25 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=23 score=46 team=46
+127.0.0.1:59989 #26 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=24 score=48 team=48
+127.0.0.1:59989 #26 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=24 score=48 team=48
+127.0.0.1:59989 #27 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=25 score=50 team=50
+127.0.0.1:59989 #28 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=26 score=52 team=52
+127.0.0.1:59989 #29 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=27 score=54 team=54
+127.0.0.1:59989 #30 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=28 score=56 team=56
+127.0.0.1:59989 #30 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=28 score=56 team=56
+127.0.0.1:59989 #31 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=29 score=58 team=58
+127.0.0.1:59989 #32 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=30 score=60 team=60
+127.0.0.1:59989 #4 PING -> PONG server_us=2
+127.0.0.1:59989 #33 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=31 score=62 team=62
+127.0.0.1:59989 #34 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=32 score=64 team=64
+127.0.0.1:59989 #35 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=33 score=66 team=66
+127.0.0.1:59989 #36 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=34 score=68 team=68
+127.0.0.1:59989 #37 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=35 score=70 team=70
+127.0.0.1:59989 #38 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=36 score=72 team=72
+127.0.0.1:59989 #39 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=37 score=74 team=74
+127.0.0.1:59989 #39 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=37 score=74 team=74
+127.0.0.1:59989 #39 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=37 score=74 team=74
+127.0.0.1:59989 #40 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=38 score=76 team=76
+127.0.0.1:59989 #41 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=39 score=78 team=78
+127.0.0.1:59989 #42 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=40 score=80 team=80
+127.0.0.1:59989 #5 PING -> PONG server_us=2
+127.0.0.1:59989 #43 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=41 score=82 team=82
+127.0.0.1:59989 #44 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=42 score=84 team=84
+127.0.0.1:59989 #45 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=43 score=86 team=86
+127.0.0.1:59989 #46 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=44 score=88 team=88
+127.0.0.1:59989 #47 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=45 score=90 team=90
+127.0.0.1:59989 #48 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=46 score=92 team=92
+127.0.0.1:59989 #49 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=47 score=94 team=94
+127.0.0.1:59989 #50 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=48 score=96 team=96
+127.0.0.1:59989 #51 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=49 score=98 team=98
+127.0.0.1:59989 #52 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=50 score=100 team=100
+127.0.0.1:59989 #6 PING -> PONG server_us=1
+127.0.0.1:59989 #53 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=51 score=102 team=102
+127.0.0.1:59989 #54 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=52 score=104 team=104
+127.0.0.1:59989 #54 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=52 score=104 team=104
+127.0.0.1:59989 #55 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=53 score=106 team=106
+127.0.0.1:59989 #56 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=54 score=108 team=108
+127.0.0.1:59989 #57 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=55 score=110 team=110
+127.0.0.1:59989 #58 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=56 score=112 team=112
+127.0.0.1:59989 #59 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=57 score=114 team=114
+127.0.0.1:59989 #59 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=57 score=114 team=114
+127.0.0.1:59989 #60 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=58 score=116 team=116
+127.0.0.1:59989 #60 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=58 score=116 team=116
+127.0.0.1:59989 #61 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=59 score=118 team=118
+127.0.0.1:59989 #61 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=59 score=118 team=118
+127.0.0.1:59989 #62 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=60 score=120 team=120
+127.0.0.1:59989 #7 PING -> PONG server_us=1
+127.0.0.1:59989 #63 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=61 score=122 team=122
+127.0.0.1:59989 #64 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=62 score=124 team=124
+127.0.0.1:59989 #65 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=63 score=126 team=126
+127.0.0.1:59989 #66 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=64 score=128 team=128
+127.0.0.1:59989 #67 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=65 score=130 team=130
+127.0.0.1:59989 #68 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=66 score=132 team=132
+127.0.0.1:59989 #69 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=67 score=134 team=134
+127.0.0.1:59989 #70 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=68 score=136 team=136
+127.0.0.1:59989 #71 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=69 score=138 team=138
+127.0.0.1:59989 #72 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=70 score=140 team=140
+127.0.0.1:59989 #8 PING -> PONG server_us=0
+127.0.0.1:59989 #73 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=71 score=142 team=142
+127.0.0.1:59989 #74 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=72 score=144 team=144
+127.0.0.1:59989 #75 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=73 score=146 team=146
+127.0.0.1:59989 #76 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=74 score=148 team=148
+127.0.0.1:59989 #77 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=75 score=150 team=150
+127.0.0.1:59989 #78 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=76 score=152 team=152
+127.0.0.1:59989 #79 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=77 score=154 team=154
+127.0.0.1:59989 #80 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=78 score=156 team=156
+127.0.0.1:59989 #81 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=79 score=158 team=158
+127.0.0.1:59989 #82 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=80 score=160 team=160
+127.0.0.1:59989 #9 PING -> PONG server_us=2
+127.0.0.1:59989 #83 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=81 score=162 team=162
+127.0.0.1:59989 #84 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=82 score=164 team=164
+127.0.0.1:59989 #85 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=83 score=166 team=166
+127.0.0.1:59989 #86 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=84 score=168 team=168
+127.0.0.1:59989 #87 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=85 score=170 team=170
+127.0.0.1:59989 #87 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=85 score=170 team=170
+127.0.0.1:59989 #88 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=86 score=172 team=172
+127.0.0.1:59989 #89 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=87 score=174 team=174
+127.0.0.1:59989 #90 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=88 score=176 team=176
+127.0.0.1:59989 #90 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=88 score=176 team=176
+127.0.0.1:59989 #90 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=88 score=176 team=176
+127.0.0.1:59989 #91 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=89 score=178 team=178
+127.0.0.1:59989 #92 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=90 score=180 team=180
+127.0.0.1:59989 #10 PING -> PONG server_us=1
+127.0.0.1:59989 #93 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=91 score=182 team=182
+127.0.0.1:59989 #94 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=92 score=184 team=184
+127.0.0.1:59989 #95 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=93 score=186 team=186
+127.0.0.1:59989 #96 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=94 score=188 team=188
+127.0.0.1:59989 #97 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=95 score=190 team=190
+127.0.0.1:59989 #98 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=96 score=192 team=192
+127.0.0.1:59989 #99 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=97 score=194 team=194
+127.0.0.1:59989 #100 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=98 score=196 team=196
+127.0.0.1:59989 #101 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=99 score=198 team=198
+127.0.0.1:59989 #102 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=100 score=200 team=200
+[delay_100_loss_5]
+LISTEN 127.0.0.1:50089
+127.0.0.1:36926 #1 AUTH -> STATE id=1 pos=(0,0,0) shots=0 score=0 team=0
+127.0.0.1:36926 #2 MOVEMENT -> STATE id=1 pos=(2,1,0) shots=0 score=0 team=0
+127.0.0.1:36926 #1 PING -> PONG server_us=1
+127.0.0.1:36926 #3 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=1 score=2 team=2
+127.0.0.1:36926 #4 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=2 score=4 team=4
+127.0.0.1:36926 #5 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=3 score=6 team=6
+127.0.0.1:36926 #6 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=4 score=8 team=8
+127.0.0.1:36926 #7 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=5 score=10 team=10
+127.0.0.1:36926 #8 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=6 score=12 team=12
+127.0.0.1:36926 #9 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=7 score=14 team=14
+127.0.0.1:36926 #10 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=8 score=16 team=16
+127.0.0.1:36926 #11 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=9 score=18 team=18
+127.0.0.1:36926 #12 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=10 score=20 team=20
+127.0.0.1:36926 #2 PING -> PONG server_us=6
+127.0.0.1:36926 #13 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=11 score=22 team=22
+127.0.0.1:36926 #14 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=12 score=24 team=24
+127.0.0.1:36926 #15 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=13 score=26 team=26
+127.0.0.1:36926 #16 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=14 score=28 team=28
+127.0.0.1:36926 #17 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=15 score=30 team=30
+127.0.0.1:36926 #18 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=16 score=32 team=32
+127.0.0.1:36926 #19 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=17 score=34 team=34
+127.0.0.1:36926 #20 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=18 score=36 team=36
+127.0.0.1:36926 #21 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=19 score=38 team=38
+127.0.0.1:36926 #22 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=20 score=40 team=40
+127.0.0.1:36926 #3 PING -> PONG server_us=6
+127.0.0.1:36926 #23 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=21 score=42 team=42
+127.0.0.1:36926 #24 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=22 score=44 team=44
+127.0.0.1:36926 #25 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=23 score=46 team=46
+127.0.0.1:36926 #26 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=24 score=48 team=48
+127.0.0.1:36926 #27 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=25 score=50 team=50
+127.0.0.1:36926 #28 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=26 score=52 team=52
+127.0.0.1:36926 #29 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=27 score=54 team=54
+127.0.0.1:36926 #30 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=28 score=56 team=56
+127.0.0.1:36926 #31 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=29 score=58 team=58
+127.0.0.1:36926 #32 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=30 score=60 team=60
+127.0.0.1:36926 #4 PING -> PONG server_us=6
+127.0.0.1:36926 #33 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=31 score=62 team=62
+127.0.0.1:36926 #34 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=32 score=64 team=64
+127.0.0.1:36926 #35 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=33 score=66 team=66
+127.0.0.1:36926 #36 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=34 score=68 team=68
+127.0.0.1:36926 #37 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=35 score=70 team=70
+127.0.0.1:36926 #38 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=36 score=72 team=72
+127.0.0.1:36926 #39 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=37 score=74 team=74
+127.0.0.1:36926 #39 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=37 score=74 team=74
+127.0.0.1:36926 #40 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=38 score=76 team=76
+127.0.0.1:36926 #41 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=39 score=78 team=78
+127.0.0.1:36926 #42 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=40 score=80 team=80
+127.0.0.1:36926 #5 PING -> PONG server_us=5
+127.0.0.1:36926 #43 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=41 score=82 team=82
+127.0.0.1:36926 #44 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=42 score=84 team=84
+127.0.0.1:36926 #45 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=43 score=86 team=86
+127.0.0.1:36926 #46 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=44 score=88 team=88
+127.0.0.1:36926 #47 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=45 score=90 team=90
+127.0.0.1:36926 #48 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=46 score=92 team=92
+127.0.0.1:36926 #49 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=47 score=94 team=94
+127.0.0.1:36926 #50 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=48 score=96 team=96
+127.0.0.1:36926 #50 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=48 score=96 team=96
+127.0.0.1:36926 #51 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=49 score=98 team=98
+127.0.0.1:36926 #52 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=50 score=100 team=100
+127.0.0.1:36926 #6 PING -> PONG server_us=6
+127.0.0.1:36926 #53 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=51 score=102 team=102
+127.0.0.1:36926 #54 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=52 score=104 team=104
+127.0.0.1:36926 #55 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=53 score=106 team=106
+127.0.0.1:36926 #56 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=54 score=108 team=108
+127.0.0.1:36926 #57 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=55 score=110 team=110
+127.0.0.1:36926 #58 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=56 score=112 team=112
+127.0.0.1:36926 #59 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=57 score=114 team=114
+127.0.0.1:36926 #60 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=58 score=116 team=116
+127.0.0.1:36926 #61 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=59 score=118 team=118
+127.0.0.1:36926 #62 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=60 score=120 team=120
+127.0.0.1:36926 #7 PING -> PONG server_us=6
+127.0.0.1:36926 #63 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=61 score=122 team=122
+127.0.0.1:36926 #64 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=62 score=124 team=124
+127.0.0.1:36926 #65 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=63 score=126 team=126
+127.0.0.1:36926 #66 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=64 score=128 team=128
+127.0.0.1:36926 #67 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=65 score=130 team=130
+127.0.0.1:36926 #68 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=66 score=132 team=132
+127.0.0.1:36926 #69 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=67 score=134 team=134
+127.0.0.1:36926 #70 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=68 score=136 team=136
+127.0.0.1:36926 #71 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=69 score=138 team=138
+127.0.0.1:36926 #72 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=70 score=140 team=140
+127.0.0.1:36926 #8 PING -> PONG server_us=5
+127.0.0.1:36926 #73 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=71 score=142 team=142
+127.0.0.1:36926 #74 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=72 score=144 team=144
+127.0.0.1:36926 #75 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=73 score=146 team=146
+127.0.0.1:36926 #76 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=74 score=148 team=148
+127.0.0.1:36926 #77 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=75 score=150 team=150
+127.0.0.1:36926 #78 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=76 score=152 team=152
+127.0.0.1:36926 #79 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=77 score=154 team=154
+127.0.0.1:36926 #80 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=78 score=156 team=156
+127.0.0.1:36926 #81 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=79 score=158 team=158
+127.0.0.1:36926 #82 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=80 score=160 team=160
+127.0.0.1:36926 #9 PING -> PONG server_us=5
+127.0.0.1:36926 #83 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=81 score=162 team=162
+127.0.0.1:36926 #84 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=82 score=164 team=164
+127.0.0.1:36926 #85 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=83 score=166 team=166
+127.0.0.1:36926 #86 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=84 score=168 team=168
+127.0.0.1:36926 #87 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=85 score=170 team=170
+127.0.0.1:36926 #88 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=86 score=172 team=172
+127.0.0.1:36926 #89 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=87 score=174 team=174
+127.0.0.1:36926 #90 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=88 score=176 team=176
+127.0.0.1:36926 #91 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=89 score=178 team=178
+127.0.0.1:36926 #92 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=90 score=180 team=180
+127.0.0.1:36926 #10 PING -> PONG server_us=5
+127.0.0.1:36926 #93 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=91 score=182 team=182
+127.0.0.1:36926 #94 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=92 score=184 team=184
+127.0.0.1:36926 #94 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=92 score=184 team=184
+127.0.0.1:36926 #95 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=93 score=186 team=186
+127.0.0.1:36926 #96 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=94 score=188 team=188
+127.0.0.1:36926 #97 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=95 score=190 team=190
+127.0.0.1:36926 #98 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=96 score=192 team=192
+127.0.0.1:36926 #99 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=97 score=194 team=194
+127.0.0.1:36926 #100 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=98 score=196 team=196
+127.0.0.1:36926 #101 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=99 score=198 team=198
+127.0.0.1:36926 #102 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=100 score=200 team=200
+[jitter_loss_10]
+LISTEN 127.0.0.1:48604
+127.0.0.1:50724 #1 AUTH -> STATE id=1 pos=(0,0,0) shots=0 score=0 team=0
+127.0.0.1:50724 #2 MOVEMENT -> STATE id=1 pos=(2,1,0) shots=0 score=0 team=0
+127.0.0.1:50724 #1 PING -> PONG server_us=1
+127.0.0.1:50724 #3 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=1 score=2 team=2
+127.0.0.1:50724 #4 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=2 score=4 team=4
+127.0.0.1:50724 #5 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=3 score=6 team=6
+127.0.0.1:50724 #6 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=4 score=8 team=8
+127.0.0.1:50724 #6 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=4 score=8 team=8
+127.0.0.1:50724 #7 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=5 score=10 team=10
+127.0.0.1:50724 #8 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=6 score=12 team=12
+127.0.0.1:50724 #8 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=6 score=12 team=12
+127.0.0.1:50724 #9 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=7 score=14 team=14
+127.0.0.1:50724 #10 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=8 score=16 team=16
+127.0.0.1:50724 #11 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=9 score=18 team=18
+127.0.0.1:50724 #12 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=10 score=20 team=20
+127.0.0.1:50724 #2 PING -> PONG server_us=6
+127.0.0.1:50724 #13 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=11 score=22 team=22
+127.0.0.1:50724 #14 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=12 score=24 team=24
+127.0.0.1:50724 #15 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=13 score=26 team=26
+127.0.0.1:50724 #16 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=14 score=28 team=28
+127.0.0.1:50724 #17 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=15 score=30 team=30
+127.0.0.1:50724 #18 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=16 score=32 team=32
+127.0.0.1:50724 #19 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=17 score=34 team=34
+127.0.0.1:50724 #20 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=18 score=36 team=36
+127.0.0.1:50724 #21 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=19 score=38 team=38
+127.0.0.1:50724 #22 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=20 score=40 team=40
+127.0.0.1:50724 #3 PING -> PONG server_us=6
+127.0.0.1:50724 #23 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=21 score=42 team=42
+127.0.0.1:50724 #24 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=22 score=44 team=44
+127.0.0.1:50724 #25 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=23 score=46 team=46
+127.0.0.1:50724 #26 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=24 score=48 team=48
+127.0.0.1:50724 #27 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=25 score=50 team=50
+127.0.0.1:50724 #28 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=26 score=52 team=52
+127.0.0.1:50724 #28 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=26 score=52 team=52
+127.0.0.1:50724 #29 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=27 score=54 team=54
+127.0.0.1:50724 #30 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=28 score=56 team=56
+127.0.0.1:50724 #31 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=29 score=58 team=58
+127.0.0.1:50724 #32 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=30 score=60 team=60
+127.0.0.1:50724 #4 PING -> PONG server_us=5
+127.0.0.1:50724 #33 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=31 score=62 team=62
+127.0.0.1:50724 #34 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=32 score=64 team=64
+127.0.0.1:50724 #35 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=33 score=66 team=66
+127.0.0.1:50724 #36 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=34 score=68 team=68
+127.0.0.1:50724 #36 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=34 score=68 team=68
+127.0.0.1:50724 #37 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=35 score=70 team=70
+127.0.0.1:50724 #38 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=36 score=72 team=72
+127.0.0.1:50724 #39 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=37 score=74 team=74
+127.0.0.1:50724 #39 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=37 score=74 team=74
+127.0.0.1:50724 #40 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=38 score=76 team=76
+127.0.0.1:50724 #41 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=39 score=78 team=78
+127.0.0.1:50724 #42 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=40 score=80 team=80
+127.0.0.1:50724 #5 PING -> PONG server_us=6
+127.0.0.1:50724 #43 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=41 score=82 team=82
+127.0.0.1:50724 #44 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=42 score=84 team=84
+127.0.0.1:50724 #45 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=43 score=86 team=86
+127.0.0.1:50724 #46 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=44 score=88 team=88
+127.0.0.1:50724 #47 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=45 score=90 team=90
+127.0.0.1:50724 #48 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=46 score=92 team=92
+127.0.0.1:50724 #49 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=47 score=94 team=94
+127.0.0.1:50724 #50 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=48 score=96 team=96
+127.0.0.1:50724 #51 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=49 score=98 team=98
+127.0.0.1:50724 #52 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=50 score=100 team=100
+127.0.0.1:50724 #6 PING -> PONG server_us=6
+127.0.0.1:50724 #53 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=51 score=102 team=102
+127.0.0.1:50724 #54 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=52 score=104 team=104
+127.0.0.1:50724 #55 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=53 score=106 team=106
+127.0.0.1:50724 #56 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=54 score=108 team=108
+127.0.0.1:50724 #57 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=55 score=110 team=110
+127.0.0.1:50724 #58 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=56 score=112 team=112
+127.0.0.1:50724 #59 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=57 score=114 team=114
+127.0.0.1:50724 #60 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=58 score=116 team=116
+127.0.0.1:50724 #61 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=59 score=118 team=118
+127.0.0.1:50724 #62 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=60 score=120 team=120
+127.0.0.1:50724 #7 PING -> PONG server_us=6
+127.0.0.1:50724 #63 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=61 score=122 team=122
+127.0.0.1:50724 #64 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=62 score=124 team=124
+127.0.0.1:50724 #65 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=63 score=126 team=126
+127.0.0.1:50724 #66 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=64 score=128 team=128
+127.0.0.1:50724 #67 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=65 score=130 team=130
+127.0.0.1:50724 #68 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=66 score=132 team=132
+127.0.0.1:50724 #69 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=67 score=134 team=134
+127.0.0.1:50724 #70 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=68 score=136 team=136
+127.0.0.1:50724 #71 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=69 score=138 team=138
+127.0.0.1:50724 #72 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=70 score=140 team=140
+127.0.0.1:50724 #8 PING -> PONG server_us=6
+127.0.0.1:50724 #73 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=71 score=142 team=142
+127.0.0.1:50724 #74 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=72 score=144 team=144
+127.0.0.1:50724 #75 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=73 score=146 team=146
+127.0.0.1:50724 #76 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=74 score=148 team=148
+127.0.0.1:50724 #77 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=75 score=150 team=150
+127.0.0.1:50724 #78 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=76 score=152 team=152
+127.0.0.1:50724 #79 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=77 score=154 team=154
+127.0.0.1:50724 #80 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=78 score=156 team=156
+127.0.0.1:50724 #81 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=79 score=158 team=158
+127.0.0.1:50724 #82 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=80 score=160 team=160
+127.0.0.1:50724 #9 PING -> PONG server_us=5
+127.0.0.1:50724 #83 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=81 score=162 team=162
+127.0.0.1:50724 #84 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=82 score=164 team=164
+127.0.0.1:50724 #85 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=83 score=166 team=166
+127.0.0.1:50724 #86 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=84 score=168 team=168
+127.0.0.1:50724 #87 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=85 score=170 team=170
+127.0.0.1:50724 #88 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=86 score=172 team=172
+127.0.0.1:50724 #89 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=87 score=174 team=174
+127.0.0.1:50724 #90 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=88 score=176 team=176
+127.0.0.1:50724 #90 SHOOT weapon=1 DUPLICATE -> STATE id=1 pos=(2,1,0) shots=88 score=176 team=176
+127.0.0.1:50724 #91 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=89 score=178 team=178
+127.0.0.1:50724 #92 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=90 score=180 team=180
+127.0.0.1:50724 #10 PING -> PONG server_us=5
+127.0.0.1:50724 #93 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=91 score=182 team=182
+127.0.0.1:50724 #94 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=92 score=184 team=184
+127.0.0.1:50724 #95 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=93 score=186 team=186
+127.0.0.1:50724 #96 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=94 score=188 team=188
+127.0.0.1:50724 #97 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=95 score=190 team=190
+127.0.0.1:50724 #98 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=96 score=192 team=192
+127.0.0.1:50724 #99 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=97 score=194 team=194
+127.0.0.1:50724 #100 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=98 score=196 team=196
+127.0.0.1:50724 #101 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=99 score=198 team=198
+127.0.0.1:50724 #102 SHOOT weapon=1 -> STATE id=1 pos=(2,1,0) shots=100 score=200 team=200

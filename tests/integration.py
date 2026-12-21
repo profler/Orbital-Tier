@@ -15,7 +15,7 @@ HOST = "127.0.0.1"
 
 
 def packet(kind, seq, data, size=None):
-    head = struct.pack("!BHHH", kind, seq, len(data) if size is None else size, 2)
+    head = struct.pack("!BHHHB", kind, seq, len(data) if size is None else size, 3, int(kind == SHOOT))
     return head + struct.pack("!I", zlib.crc32(head + data)) + data
 
 
@@ -35,6 +35,11 @@ def check(client, kind, seq, data, expected):
     client.send(packet(kind, seq, data))
     # Сравниваем всю датаграмму, включая номер, размер, порядок байтов и CRC32.
     reply = client.recv(65535)
+    if kind == SHOOT:
+        ack = struct.pack("!BHHHBH", 6, seq, 2, 3, 0, seq)
+        if reply != ack:
+            raise AssertionError(f"Ожидался ACK {ack.hex()}, получено {reply.hex()}")
+        reply = client.recv(65535)
     want = (packet(ERROR, seq, bytes([expected])) if isinstance(expected, int)
             else packet(STATE, seq, expected))
     if reply != want:
@@ -74,7 +79,8 @@ def run_checks(first, second):
 
     check(first, MOVEMENT, 65535, move(2.5, 1, -3.25), state(1, 2.5, 1, -3.25, 0, 0, 0))
     check(first, SHOOT, 0, b"\x01", state(1, 2.5, 1, -3.25, 1, 2, 2))
-    check(first, SHOOT, 0, b"\x01", 4)
+    check(first, SHOOT, 0, b"\x01", state(1, 2.5, 1, -3.25, 1, 2, 2))
+    check(first, SHOOT, 0, b"\x02", 4)
     check(first, MOVEMENT, 65535, move(0, 0, 0), 4)
     check(second, SHOOT, 3, b"\x01", state(2, 0, 0, 0, 1, 0, 2))
     check(second, MOVEMENT, 4, move(3, 1, 0), state(2, 3, 1, 0, 1, 0, 2))
@@ -89,7 +95,7 @@ def run_checks(first, second):
 
     # Повреждённые пакеты не должны вызвать ответ или изменить счёт.
     broken = bytearray(packet(SHOOT, 6, b"\x01"))
-    broken[7] ^= 1
+    broken[8] ^= 1
     first.settimeout(0.2)
     for data in (broken, packet(SHOOT, 6, b"\x01", size=2), b"\x03\x00", packet(77, 5, b"")):
         first.send(data)

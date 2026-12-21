@@ -12,13 +12,13 @@
 
 namespace wire {
 using Bytes = std::vector<uint8_t>;
-constexpr uint16_t protocolVersion = 2;
-constexpr size_t headerSize = 7;                // type, sequence, size, version
+constexpr uint16_t protocolVersion = 3;
+constexpr size_t headerSize = 8;                // type, sequence, size, version, requiresAck
 constexpr size_t gameHeaderSize = headerSize + 4; // расширение CRC32 для игры
 constexpr size_t maxDatagramSize = 65507;       // UDP/IPv4 без опций IP
 
 enum class PacketType : uint8_t {
-    AUTH = 1, MOVEMENT = 2, SHOOT = 3, PING = 4, PONG = 5,
+    AUTH = 1, MOVEMENT = 2, SHOOT = 3, PING = 4, PONG = 5, ACK = 6,
     STATE = 128, ERROR_REPLY = 255
 };
 enum class Error : uint8_t {
@@ -32,6 +32,7 @@ inline const char* name(PacketType type) {
         case PacketType::SHOOT:       return "SHOOT";
         case PacketType::PING:        return "PING";
         case PacketType::PONG:        return "PONG";
+        case PacketType::ACK:         return "ACK";
         case PacketType::STATE:       return "STATE";
         case PacketType::ERROR_REPLY: return "ERROR";
     }
@@ -42,6 +43,7 @@ struct Packet {
     PacketType type;
     uint16_t sequence;
     Bytes payload;
+    bool requiresAck = (type == PacketType::SHOOT);
 };
 struct Position { float x = 0, y = 0, z = 0; };
 struct State {
@@ -94,6 +96,18 @@ inline float getFloat(const uint8_t* p) {
     return value;
 }
 
+struct AckPayload { uint16_t acknowledgedSequence; };
+
+inline Packet ack(uint16_t sequence) {
+    Bytes payload;
+    WriteU16(payload, sequence);
+    return {PacketType::ACK, sequence, payload, false};
+}
+inline std::optional<AckPayload> readAck(const Bytes& data) {
+    if (data.size() != 2) return std::nullopt;
+    return AckPayload{*ReadU16(data, 0)};
+}
+
 struct Pong {
     uint64_t clientSendTimeUs, serverReceiveTimeUs, serverSendTimeUs;
 };
@@ -131,6 +145,7 @@ inline size_t headerBytes(PacketType type) {
     switch (type) {
         case PacketType::PING:
         case PacketType::PONG:
+        case PacketType::ACK:
             return headerSize;
         case PacketType::AUTH:
         case PacketType::MOVEMENT:
@@ -157,6 +172,13 @@ inline uint32_t checksum(const Bytes& data) {
 inline Bytes encode(const Packet& p) {
     const auto size = headerBytes(p.type);
     if (!size) throw std::invalid_argument("Unknown packet type");
+    if (p.requiresAck != (p.type == PacketType::SHOOT))
+        throw std::invalid_argument("Invalid requiresAck");
+    if (p.type == PacketType::ACK) {
+        const auto a = readAck(p.payload);
+        if (!a || a->acknowledgedSequence != p.sequence)
+            throw std::invalid_argument("Invalid ACK");
+    }
     if (p.payload.size() > maxDatagramSize - size)
         throw std::length_error("Payload too large for UDP/IPv4");
     if (p.type == PacketType::PING && !readPing(p.payload))
@@ -170,6 +192,7 @@ inline Bytes encode(const Packet& p) {
     WriteU16(data, p.sequence);
     WriteU16(data, static_cast<uint16_t>(p.payload.size()));
     WriteU16(data, protocolVersion);
+    data.push_back(p.requiresAck ? 1 : 0);
     data.resize(size);
     data.insert(data.end(), p.payload.begin(), p.payload.end());
     if (size == gameHeaderSize) {
@@ -198,12 +221,15 @@ inline std::optional<Packet> decode(const Bytes& data, std::string& reason) {
     if (!seq || !length || !version) return reject("short header");
     if (*version != protocolVersion) return reject("protocol version");
     if (data.size() - size != *length) return reject("length");
+    if (data[7] != (type == PacketType::SHOOT ? 1 : 0)) return reject("requiresAck");
+    if (type == PacketType::ACK && (*length != 2 || ReadU16(data, headerSize) != seq))
+        return reject("ACK length or sequence");
     if (type == PacketType::PING && *length != 8) return reject("PING length");
     if (type == PacketType::PONG && *length != 24) return reject("PONG length");
     if (size == gameHeaderSize && get32(data.data() + headerSize) != checksum(data))
         return reject("CRC32");
 
-    Packet packet{type, *seq, Bytes(data.begin() + size, data.end())};
+    Packet packet{type, *seq, Bytes(data.begin() + size, data.end()), data[7] == 1};
     if (type == PacketType::PONG && !readPong(packet.payload))
         return reject("PONG timestamps");
     return packet;
