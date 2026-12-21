@@ -1,5 +1,6 @@
 #pragma once
 
+#include "smoothed_rtt.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
@@ -49,6 +50,7 @@ class Telemetry {
     std::vector<Flight> inFlight_;
     std::vector<double> rtts_;  // Только успешные пробы в порядке приёма.
     Summary stats_;
+    SmoothedRtt srtt_;
 
     auto findSequence(std::uint16_t sequence) {
         return std::find_if(inFlight_.begin(), inFlight_.end(),
@@ -64,7 +66,7 @@ class Telemetry {
     Event receive(Flight& f, std::uint64_t elapsedUs) {
         f.status = Status::Received;
         const double rtt = static_cast<double>(elapsedUs) / 1000.0;
-        stats_.srttMs = stats_.srttMs ? 0.875 * *stats_.srttMs + 0.125 * rtt : rtt;
+        stats_.srttMs = srtt_.update(rtt);
         rtts_.push_back(rtt);
         ++stats_.received;
         return {f.sequence, f.sample, f.sentUs, "received", rtt, stats_.srttMs};
